@@ -1,0 +1,244 @@
+{
+  "users": [
+    {
+      "user_id": "test-user-vantage",
+      "email": "test.user.vantage@example.com",
+      "name": "Test Vantage User",
+      "picture": "https://assets.emergent.sh/images/vantage_profile.jpg",
+      "created_at": "2026-07-12T12:30:23.751Z"
+    },
+    {
+      "user_id": "user_qxvjlmu8kho",
+      "email": "agent.vantage@csi.gov",
+      "name": "Agent.vantage",
+      "password": "vantage-secure-2026",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=agent.vantage%40csi.gov",
+      "created_at": "2026-07-12T13:06:45.067Z"
+    }
+  ],
+  "sessions": [
+    {
+      "user_id": "test-user-vantage",
+      "session_token": "test_session_vantage_123",
+      "expires_at": "2026-08-11T13:01:45.377Z",
+      "created_at": "2026-07-12T13:01:45.377Z"
+    },
+    {
+      "user_id": "user_qxvjlmu8kho",
+      "session_token": "token_3b2eyrdgvue",
+      "expires_at": "2026-08-11T13:06:45.067Z",
+      "created_at": "2026-07-12T13:06:45.067Z"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case_24522557e1ed",
+      "user_id": "test-user-vantage",
+      "title": "Room Scene Analysis",
+      "status": "complete",
+      "image_ext": ".jpg",
+      "image_mime": "image/jpeg",
+      "created_at": "2026-07-12T12:30:23.752Z",
+      "completed_at": "2026-07-12T12:30:23.752Z",
+      "analysis": {
+        "scene_summary": "A detailed analysis of the forensic crime scene. The room exhibits signs of a struggle, with disturbed items on the floor and a forced document safe. Spatial and entry point constraints point towards a premeditated residential burglary.",
+        "scene_type": "Residential Burglary",
+        "estimated_timeframe": "Likely 22:00-02:00 based on undisturbed state and residential occupancy pattern.",
+        "key_evidence": [
+          {
+            "id": "E1",
+            "name": "Disturbed Safe",
+            "significance": "Document safe door was forced open using heavy tools.",
+            "x": 45,
+            "y": 62
+          },
+          {
+            "id": "E2",
+            "name": "Window Entry Latch",
+            "significance": "Latch showing forced pry marks, window left slightly ajar.",
+            "x": 12,
+            "y": 40
+          },
+          {
+            "id": "E3",
+            "name": "Fallen Chair",
+            "significance": "Indicates rapid movement or active struggle near the desk area.",
+            "x": 75,
+            "y": 78
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "S1",
+            "title": "Forced Rear-Window Entry",
+            "probability": 65,
+            "narrative": "The perpetrator gained access through the low-security rear window, navigated directly to the document safe in the main cabinet, pried it open using manual tools, and retreated back through the same egress route.",
+            "supporting_evidence": [
+              "Forced window latch",
+              "Direct straight path to safe"
+            ],
+            "contradicting_factors": [
+              "No external dirt/mud tracked onto the floor"
+            ],
+            "sequence": [
+              {
+                "step": 1,
+                "label": "Entry",
+                "description": "Suspect climbs through the rear window, entering the office space.",
+                "duration_hint": "~30 seconds",
+                "actors": [
+                  {
+                    "id": "A1",
+                    "label": "Perpetrator",
+                    "type": "suspect",
+                    "from": {
+                      "x": 12,
+                      "y": 40
+                    },
+                    "to": {
+                      "x": 30,
+                      "y": 50
+                    }
+                  }
+                ]
+              },
+              {
+                "step": 2,
+                "label": "Safe Access",
+                "description": "Suspect moves to the document safe and forces the locking mechanism.",
+                "duration_hint": "~2 minutes",
+                "actors": [
+                  {
+                    "id": "A1",
+                    "label": "Perpetrator",
+                    "type": "suspect",
+                    "from": {
+                      "x": 30,
+                      "y": 50
+                    },
+                    "to": {
+                      "x": 45,
+                      "y": 62
+                    }
+                  }
+                ]
+              },
+              {
+                "step": 3,
+                "label": "Egress",
+                "description": "Suspect retreats back through the entry window with stolen contents.",
+                "duration_hint": "~45 seconds",
+                "actors": [
+                  {
+                    "id": "A1",
+                    "label": "Perpetrator",
+                    "type": "suspect",
+                    "from": {
+                      "x": 45,
+                      "y": 62
+                    },
+                    "to": {
+                      "x": 12,
+                      "y": 40
+                    }
+                  }
+                ]
+              }
+            ],
+            "video": {
+              "status": "complete",
+              "url": "/api/cases/case_24522557e1ed/scenarios/S1/video-file"
+            }
+          },
+          {
+            "id": "S2",
+            "title": "Inside Job / Familiar Keyholder",
+            "probability": 35,
+            "narrative": "Perpetrator entered through the main door using a duplicate key, simulated a break-in at the window to mislead forensic teams, opened the safe with specialized tools, and exited via the main door.",
+            "supporting_evidence": [
+              "Lack of external tracks near window",
+              "Pristine nature of interior pathway"
+            ],
+            "contradicting_factors": [
+              "Severe scratch damage on safe hinges implies amateur force rather than key usage"
+            ],
+            "sequence": [
+              {
+                "step": 1,
+                "label": "Door Entry",
+                "description": "Suspect enters through main hallway door.",
+                "duration_hint": "~15 seconds",
+                "actors": [
+                  {
+                    "id": "A1",
+                    "label": "Perpetrator",
+                    "type": "suspect",
+                    "from": {
+                      "x": 90,
+                      "y": 80
+                    },
+                    "to": {
+                      "x": 45,
+                      "y": 62
+                    }
+                  }
+                ]
+              },
+              {
+                "step": 2,
+                "label": "Safe Forcing & Window Simulation",
+                "description": "Suspect opens safe and creates pry marks on the rear window as misdirection.",
+                "duration_hint": "~4 minutes",
+                "actors": [
+                  {
+                    "id": "A1",
+                    "label": "Perpetrator",
+                    "type": "suspect",
+                    "from": {
+                      "x": 45,
+                      "y": 62
+                    },
+                    "to": {
+                      "x": 12,
+                      "y": 40
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "timeline": [
+          {
+            "id": "T1",
+            "time_label": "22:00",
+            "phase": "before",
+            "event": "Office occupants secure the space and lock all external doors.",
+            "confidence": "high"
+          },
+          {
+            "id": "T2",
+            "time_label": "23:45",
+            "phase": "during",
+            "event": "Suspect accesses rear office window and disables structural latch.",
+            "confidence": "medium"
+          },
+          {
+            "id": "T3",
+            "time_label": "00:05",
+            "phase": "during",
+            "event": "Primary lock on the heavy document safe is broken.",
+            "confidence": "high"
+          },
+          {
+            "id": "T4",
+            "time_label": "00:15",
+            "phase": "after",
+            "event": "Suspect exits scene, leaving window slightly open.",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

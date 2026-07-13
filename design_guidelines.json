@@ -1,0 +1,101 @@
+{
+  "theme_strategy": {
+    "primary_theme": "dark",
+    "description": "Dark mode primary to emulate a high-end investigative command center. Emphasizes authority, clarity, and focus. Stark contrast with highly legible typography."
+  },
+  "typography": {
+    "headings": {
+      "family": "Chivo, sans-serif",
+      "style": "Technical, authoritative, sharp.",
+      "weights": ["400", "700", "900"],
+      "tracking": "tight"
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "style": "Sterile, highly legible, data-oriented.",
+      "weights": ["400", "500"]
+    },
+    "monospace": {
+      "family": "IBM Plex Mono, monospace",
+      "style": "Used for timestamps, confidence scores, and raw forensic data tags.",
+      "weights": ["400", "600"]
+    }
+  },
+  "colors": {
+    "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST (Investigative Variant)",
+    "background": "#050505",
+    "surface": "#0A0A0A",
+    "surface_elevated": "#121212",
+    "border": "#222222",
+    "text_primary": "#F0F0F0",
+    "text_secondary": "#888888",
+    "accent_primary": "#3B82F6",
+    "accent_warning": "#F59E0B",
+    "accent_danger": "#EF4444",
+    "confidence_high": "#10B981",
+    "confidence_medium": "#F59E0B",
+    "confidence_low": "#EF4444"
+  },
+  "visual_enhancers": {
+    "surfaces": "Grid Borders (The 'Technical' Look). Container border-collapse style with subtle borders on right and bottom of grid items. Glassmorphism exclusively for sticky headers (black/60 with heavy blur).",
+    "overlays": "Use radial glowing gradients (Heatmaps) to highlight crime scene areas instead of hard bounding boxes.",
+    "textures": "Subtle noise overlay on the background to prevent digital flatness."
+  },
+  "grids_and_layouts": {
+    "dashboard": "Mode B: High Density Grid. gap-4 or gap-6. Every pixel utilized. Summary col-span-1, Primary Data col-span-2 or 3.",
+    "scenario_cards": "Bento Grid Protocol. Asymmetrical grids for narrative presentation rather than uniform lists."
+  },
+  "motion": {
+    "transitions": "Use specific properties (e.g., transition-colors, transition-transform) not 'all'. 0.2s ease-out.",
+    "loaders": "Retro-Futurism terminal loader or ASCII art for AI Video Generation processing state.",
+    "timeline": "Staggered entrance animations using framer-motion."
+  },
+  "components": {
+    "buttons": "Sharp edges, 1px solid borders, no heavy shadows. Pill-shaped for primary CTA (Google Login, Generate Video) with subtle glow on hover.",
+    "cards": "Flat background, 1px subtle border (border-border), no shadow. Hover: slight lift, subtle shadow, border color darkens.",
+    "inputs": "Shadcn defaults customized to sharp corners (rounded-none or rounded-sm).",
+    "timeline": "Custom HTML/Tailwind horizontal/vertical scale. Milestones as diamonds, logical dependency arrows, distinct color hierarchy for chronological events."
+  },
+  "accessibility": {
+    "contrast": "APCA contrast calculator standards. Minimum 4.5:1 for normal text.",
+    "focus": "focus:ring-2 focus:ring-accent_primary focus:ring-offset-2 focus:ring-offset-background",
+    "data_testid": "Required on all interactive elements using kebab-case, role-based."
+  },
+  "image_urls": {
+    "landing_background": {
+      "url": "https://images.unsplash.com/photo-1600877326636-c434f8f3e872?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxkZXRlY3RpdmUlMjBlbXB0eSUyMHJvb20lMjBzaGFkb3dzfGVufDB8fHx8MTc4Mzc5MzY3Nnww&ixlib=rb-4.1.0&q=85",
+      "description": "Empty room with stark shadows (brown wooden door in concrete). Use as hero background with heavy black/70 overlay."
+    },
+    "forensic_accent": {
+      "url": "https://images.unsplash.com/photo-1585079374502-415f8516dcc3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxmb3JlbnNpYyUyMGZpbmdlcnByaW50JTIwZGlnaXRhbCUyMGFuYWx5c2lzfGVufDB8fHx8MTc4Mzc5MzY5Nnww&ixlib=rb-4.1.0&q=85",
+      "description": "Glowing fingerprint on dark background. Use for abstract visuals in empty states or analysis loading."
+    },
+    "data_texture": {
+      "url": "https://images.unsplash.com/photo-1776875479148-e51ea920282c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwZGFyayUyMHByb2Zlc3Npb25hbHxlbnwwfHx8fDE3ODM3OTM2NzZ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Deep blue abstract lines. Use as subtle background texture for the timeline or predictive scenarios."
+    }
+  },
+  "3d_and_creative_libraries": {
+    "framer_motion": "Mandatory for the 'animated 2D reconstruction of event sequence'. Use it to animate SVG paths and narrative text overlays on top of the uploaded crime scene image.",
+    "lucide_react": "Standard iconography for UI (Phosphor or Lucide). Use for timeline milestone markers."
+  },
+  "instructions_to_main_agent": [
+    "NEVER use bounding boxes or raw metric tables. The user explicitly banned them.",
+    "The 2D reconstruction must be implemented as a layered UI: base uploaded image + absolute positioned glowing markers/animated SVG lines (framer-motion) representing the event sequence.",
+    "Scenario cards must look like high-end investigative reports. Emphasize narrative text (the 'HOW'), probability/confidence score, and a clear timeline.",
+    "The video generation feature must have a distinct 'Processing' state that looks highly technical (e.g., terminal output or scanning animation) before showing the video.",
+    "Timeline must be a professional visualization: use vertical or horizontal axes, milestone markers (diamonds/circles), and connect narrative events.",
+    "Ensure 'Sign in with Google' is prominent on the landing page and follows the dark, professional aesthetic."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use dark colors as gradients. Use solid dark colors with subtle 1px borders.",
+    "Do not center align the app container. Preserve natural left-to-right reading flow.",
+    "Never use generic AI emojis. Use professional icons (Lucide/Phosphor).",
+    "Every interaction needs micro-animations (hover states, focus rings).",
+    "Use 2-3x more spacing than feels comfortable (e.g., p-8, p-12).",
+    "All interactive elements MUST have data-testid attributes.",
+    "Use sonner for toast notifications.",
+    "Prioritize Shadcn UI components but heavily customize them to match the dark, stark, professional theme.",
+    "Do not use transparent backgrounds in headers or dropdowns. Ensure solid backgrounds or heavy blurs."
+  ]
+}

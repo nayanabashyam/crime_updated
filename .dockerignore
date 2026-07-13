@@ -1,0 +1,11 @@
+node_modules
+dist
+uploads
+db.json
+.git
+.github
+.env
+*.env
+.dockerignore
+Dockerfile
+npm-debug.log*

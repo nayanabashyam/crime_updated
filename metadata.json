@@ -1,0 +1,8 @@
+{
+  "name": "Vantage CSI",
+  "description": "AI-Powered Crime Scene Intelligence & Predictive Forensic Reconstruction Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
