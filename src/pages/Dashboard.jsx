@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { EvidenceDashboard } from "../components/EvidenceDashboard";
+import { DatasetLibrary } from "../components/DatasetLibrary";
 import { 
   FolderPlus, 
   Trash2, 
@@ -456,10 +457,20 @@ export default function Dashboard() {
                   >
                     Case Folders ({cases.length})
                   </button>
+                  <button
+                    onClick={() => setActiveTab("datasets")}
+                    className={`font-mono-data text-[10px] px-3.5 py-1.5 font-bold uppercase transition-colors tracking-wider ${
+                      activeTab === "datasets"
+                        ? "bg-primary text-white"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Dataset Library
+                  </button>
                 </div>
               </div>
               <span className="font-mono-data text-[10px] text-muted-foreground tracking-widest uppercase">
-                {activeTab === "evidence" ? "FORENSIC MEDIA REPOSITORY" : "ACTIVE INVESTIGATIONS DIRECTORY"}
+                {activeTab === "evidence" ? "FORENSIC MEDIA REPOSITORY" : activeTab === "datasets" ? "BENCHMARK FORENSIC DATASET" : "ACTIVE INVESTIGATIONS DIRECTORY"}
               </span>
             </div>
 
@@ -467,12 +478,14 @@ export default function Dashboard() {
               <p className="font-mono-data text-xs text-muted-foreground text-center py-20 uppercase tracking-widest">
                 STREAMING CASES DIRECTORY FROM SECURE SECTOR...
               </p>
+            ) : activeTab === "datasets" ? (
+              <DatasetLibrary onImportSuccess={() => fetchCases(true)} />
             ) : cases.length === 0 ? (
               <div className="border border-border p-12 text-center bg-card">
                 <FileText className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
                 <h3 className="font-heading font-bold text-sm uppercase text-foreground">No Crime Scenes Registered</h3>
                 <p className="text-xs text-muted-foreground max-w-sm mx-auto mt-1 mb-6">
-                  Use the directory panel on the left to upload a photograph and initiate forensic predictive reconstruction.
+                  Use the directory panel on the left to upload a photograph and initiate forensic predictive reconstruction, or select from the **Dataset Library** to instantly populate a preloaded case.
                 </p>
               </div>
             ) : activeTab === "evidence" ? (

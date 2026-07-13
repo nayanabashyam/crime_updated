@@ -702,6 +702,81 @@ app.post("/api/cases", upload.fields([{ name: "image", maxCount: 1 }, { name: "s
   }
 });
 
+// Helper to download an image or copy a fallback
+async function downloadMediaOrFallback(url: string, targetPath: string) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Status " + response.status);
+    const arrayBuffer = await response.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    fs.writeFileSync(targetPath, buffer);
+  } catch (err) {
+    console.warn(`Failed to download preset image ${url}, using fallback:`, err);
+    // Find any existing .jpg in uploads, otherwise write a tiny blank jpeg
+    const uploadsDirFiles = fs.readdirSync(UPLOADS_DIR);
+    const existingJpg = uploadsDirFiles.find(f => f.endsWith(".jpg"));
+    if (existingJpg) {
+      fs.copyFileSync(path.join(UPLOADS_DIR, existingJpg), targetPath);
+    } else {
+      // Tiny 1x1 black pixel JPEG
+      const tinyJpeg = Buffer.from("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=", "base64");
+      fs.writeFileSync(targetPath, tinyJpeg);
+    }
+  }
+}
+
+// 9.2. Import Preset Case from Dataset
+app.post("/api/cases/import-preset", async (req, res) => {
+  try {
+    const user = authenticate(req);
+    const { title, statement, primary_media_url, secondary_media_url, scene_type } = req.body;
+
+    if (!title || !primary_media_url) {
+      return res.status(400).json({ detail: "Missing title or primary media URL" });
+    }
+
+    const case_id = `case_${Math.random().toString(36).substring(2, 14)}`;
+    
+    // Download primary media
+    const primaryPath = path.join(UPLOADS_DIR, `${case_id}.jpg`);
+    await downloadMediaOrFallback(primary_media_url, primaryPath);
+
+    // Download secondary media if present
+    let secondary_ext = "";
+    let secondary_mime = "";
+    if (secondary_media_url) {
+      secondary_ext = ".jpg";
+      secondary_mime = "image/jpeg";
+      const secondaryPath = path.join(UPLOADS_DIR, `${case_id}_secondary.jpg`);
+      await downloadMediaOrFallback(secondary_media_url, secondaryPath);
+    }
+
+    const db = loadDB();
+    const newCase: Case = {
+      case_id,
+      user_id: user.user_id,
+      title: title.trim(),
+      status: "analyzing",
+      image_ext: ".jpg",
+      image_mime: "image/jpeg",
+      secondary_image_ext: secondary_ext || undefined,
+      secondary_image_mime: secondary_mime || undefined,
+      statement: statement ? statement.trim() : undefined,
+      created_at: new Date().toISOString(),
+    };
+
+    db.cases.push(newCase);
+    saveDB(db);
+
+    // Trigger AI analysis asynchronously in background
+    runAiAnalysis(case_id);
+
+    res.json(newCase);
+  } catch (err: any) {
+    res.status(err.message === "Unauthorized" ? 401 : 400).json({ detail: err.message });
+  }
+});
+
 // 9.5. Retry Case Analysis
 app.post("/api/cases/:caseId/retry", (req, res) => {
   try {
